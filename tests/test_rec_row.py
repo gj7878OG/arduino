@@ -4,8 +4,8 @@ import json
 import math
 from types import SimpleNamespace as NS
 
-import rec_row
-from config import TICKS_PER_M, WHEEL_DIAMETER_M
+from agv.recording import rec_row
+from agv.config import TICKS_PER_M, WHEEL_DIAMETER_M
 
 
 def _args():

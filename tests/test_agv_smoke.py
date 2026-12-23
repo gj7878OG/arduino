@@ -22,7 +22,7 @@ def _wait_log(path, needle, timeout):
 
 
 def test_agv_records_new_fields():
-    import control_state
+    from agv.control import control_state
     log = os.environ['AGV_LOG_FILE']
     ctl = os.path.join(_env.DASH_DIR, 'control.json')
     assert control_state.CONTROL_PATH == ctl, control_state.CONTROL_PATH
@@ -66,7 +66,7 @@ def _run_agv(fmt, mode, rate=None, rec_s=6.0):
     """Run the AGV in a subprocess, record rec_s seconds, SIGINT. Returns
     (session_dirs, agv_log_text, exit_seconds, returncode)."""
     import shutil
-    import control_state
+    from agv.control import control_state
     ctl = os.path.join(_env.DASH_DIR, 'control.json')
     log = os.environ['AGV_LOG_FILE']
     for d in glob.glob(os.path.join(_env.REC_DIR, '*')):
@@ -116,7 +116,7 @@ def _count_lines(path):
 
 
 def test_agv_v0_explicit_session():
-    import recording_io
+    from agv.recording import recording_io
     sessions, text, exit_s, rc = _run_agv('v0', 'continuous')
     assert len(sessions) == 1, sessions
     s = sessions[0]
@@ -129,7 +129,7 @@ def test_agv_v0_explicit_session():
 
 
 def test_agv_v1_default_session():
-    import recording_io
+    from agv.recording import recording_io
     sessions, text, exit_s, rc = _run_agv(None, 'continuous')
     assert len(sessions) == 1, sessions
     s = sessions[0]
@@ -139,8 +139,8 @@ def test_agv_v1_default_session():
 
 
 def test_agv_v1_triggered_session():
-    import recording_io
-    import recording_tool
+    from agv.recording import recording_io
+    from agv.recording import tool as recording_tool
     sessions, text, exit_s, rc = _run_agv('v1', 'triggered')
     assert len(sessions) == 1, sessions
     s = sessions[0]
@@ -162,7 +162,7 @@ def test_agv_v1_continuous_max_rate_does_not_starve():
     at the same rate on the same fake camera (v0 saves every due tick, so its
     count ~ loop rate); v1 must save >= 70% of that. Telemetry is rate-limited
     so it is not a usable tick counter."""
-    import recording_tool
+    from agv.recording import tool as recording_tool
     dur = 6.0
 
     def saved_rows(sessions, shards):

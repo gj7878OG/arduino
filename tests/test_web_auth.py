@@ -26,7 +26,7 @@ _s = {}
 
 def _c():
     if not _s:
-        import web
+        from agv.web import app as web
         make_v0_session(_env.REC_DIR, A, 6)
         make_v1_session(_env.REC_DIR, B, 6)
         _s['web'] = web

@@ -10,8 +10,8 @@ import _env  # noqa: F401
 import ast
 from pathlib import Path
 
-import voice.explain as explain
-from voice.explain import (
+import agv.voice.explain as explain
+from agv.voice.explain import (
     MAX_CHARS,
     EventExplainer,
     Explanation,

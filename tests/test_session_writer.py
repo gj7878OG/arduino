@@ -8,11 +8,11 @@ from unittest import mock
 
 import numpy as np
 
-import recording_io
-import rec_store
-import recorder_v1
+from agv.recording import recording_io
+from agv.recording import rec_store
+from agv.recording import recorder_v1
 from fixtures import synthetic_frame
-from recorder_v1 import SessionWriter, build_meta
+from agv.recording.recorder_v1 import SessionWriter, build_meta
 
 FRAME = synthetic_frame(0, 320, 180)
 

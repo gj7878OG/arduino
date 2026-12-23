@@ -8,9 +8,9 @@ import time
 from contextlib import contextmanager
 from unittest import mock
 
-import recording_io
+from agv.recording import recording_io
 from fixtures import synthetic_frame
-from recorder_v1 import RecorderV1, SessionWriter
+from agv.recording.recorder_v1 import RecorderV1, SessionWriter
 
 SMALL = synthetic_frame(0, 320, 180)
 
@@ -101,7 +101,7 @@ def test_triggered_pre_post_baseline():
 
 
 def test_triggered_persistent_condition_is_throttled():
-    from triggers import TriggerEngine
+    from agv.recording.triggers import TriggerEngine
     eng = TriggerEngine(persist_s=5.0)
     lost = {'line': {'found': False}}
     n_ticks = 300                                   # 30 s at 10 Hz

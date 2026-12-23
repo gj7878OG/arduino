@@ -9,7 +9,7 @@ import _env  # noqa: F401  (must be first)
 import json
 import os
 
-import control_state as cs
+from agv.control import control_state as cs
 
 
 def _tmp(name):

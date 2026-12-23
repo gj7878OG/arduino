@@ -4,7 +4,7 @@ import os
 import subprocess
 import sys
 
-CODE = ("import config;print(config.REC_FORMAT, config.REC_REQUIRE_AUTH, "
+CODE = ("from agv import config;print(config.REC_FORMAT, config.REC_REQUIRE_AUTH, "
         "config.REC_LIST_REQUIRE_AUTH, config.REC_MODE_DEFAULT)")
 
 

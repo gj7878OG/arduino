@@ -31,7 +31,7 @@ def _atomic_json(path, obj):
 
 
 def test_record_tab_mode_select():
-    import control_state
+    from agv.control import control_state
     from playwright.sync_api import sync_playwright
     env = dict(os.environ, AGV_DASHBOARD_PORT=str(PORT), AGV_DASHBOARD_WS_PORT=str(WS_PORT))
     log = open(os.path.join(_env.TMP, 'web.out'), 'w')

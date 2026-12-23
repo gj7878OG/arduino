@@ -2,7 +2,7 @@
 import _env  # noqa: F401  (must be first)
 import tracemalloc
 
-from ringbuf import RingBuffer
+from agv.recording.ringbuf import RingBuffer
 
 KB = 1024
 MB = 1024 * KB

@@ -8,8 +8,8 @@ import _env  # noqa: F401  (must be first)
 import json
 import os
 
-import control_state
-import web
+from agv.control import control_state
+from agv.web import app as web
 
 
 def _client():

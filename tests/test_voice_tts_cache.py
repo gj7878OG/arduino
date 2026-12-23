@@ -17,7 +17,7 @@ import tempfile
 import threading
 from pathlib import Path
 
-from voice.tts import (
+from agv.voice.tts import (
     AUDIO_EXTS,
     PHRASES_DIR,
     DeepgramTtsBackend,

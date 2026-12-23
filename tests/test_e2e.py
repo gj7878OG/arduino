@@ -17,8 +17,8 @@ import time
 import urllib.error
 import urllib.request
 
-import recording_io
-import recording_tool
+from agv.recording import recording_io
+from agv.recording import tool as recording_tool
 
 PORT, WS_PORT = 5071, 5072
 BASE = f'http://127.0.0.1:{PORT}'
@@ -85,7 +85,7 @@ def _env_vars():
 
 def test_end_to_end():
     from playwright.sync_api import sync_playwright
-    import replay_recording
+    from agv.recording import replay as replay_recording
     log_path = os.environ['AGV_LOG_FILE']
     env = _env_vars()
     outs = [open(os.path.join(_env.TMP, n), 'w') for n in ('e2e_web.out', 'e2e_agv.out')]

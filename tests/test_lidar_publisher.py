@@ -14,8 +14,8 @@ import tempfile
 import threading
 import time
 
-import lidar
-from lidar import PointsPublisher
+from agv import lidar
+from agv.lidar import PointsPublisher
 
 
 class FakeLidar:

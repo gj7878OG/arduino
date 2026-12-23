@@ -14,7 +14,7 @@ _state = {}
 def _setup():
     if _state:
         return _state['c']
-    import web
+    from agv.web import app as web
     assert os.path.realpath(str(web.REC_DIR)) == os.path.realpath(_env.REC_DIR)
     make_v0_session(_env.REC_DIR, V0, 10)
     make_v1_session(_env.REC_DIR, V1, 12)
@@ -24,7 +24,7 @@ def _setup():
 
 
 def test_render_views_shape_and_decode():
-    import derived_views
+    from agv.perception import derived_views
     f = synthetic_frame(3, 640, 360)
     out = derived_views.render_views(f, warm_frames=[synthetic_frame(2, 640, 360)])
     assert out.shape == (560, 1280, 3) and out.dtype == np.uint8
@@ -35,7 +35,7 @@ def test_render_views_shape_and_decode():
 
 
 def test_render_annotated_and_invalid():
-    import derived_views
+    from agv.perception import derived_views
     f = synthetic_frame(1, 640, 360)
     assert derived_views.render_annotated(f).shape == f.shape
     for bad in (None, 'x', np.zeros((4, 4), np.uint8)):
@@ -72,7 +72,7 @@ def test_endpoint_errors_and_warm():
 
 def test_refuses_while_driving():
     c = _setup()
-    import control_state
+    from agv.control import control_state
     assert os.path.realpath(control_state.CONTROL_PATH).startswith(os.path.realpath(_env.TMP))
     control_state.write_state(enabled=True, path=control_state.CONTROL_PATH)
     try:

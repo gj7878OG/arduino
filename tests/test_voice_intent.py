@@ -6,8 +6,8 @@ rejections that have to hold against an adversarial LLM.
 
 import _env  # noqa: F401
 
-from voice.intent import Intent, validate_intent
-from voice._constants import (
+from agv.voice.intent import Intent, validate_intent
+from agv.voice._constants import (
     LLM_CONFIDENCE_FLOOR,
     MOTION_MAX_DISTANCE_M,
     MOTION_MIN_DISTANCE_M,

@@ -13,9 +13,9 @@ import os
 import struct
 import wave
 
-import voice.stt as stt
-from voice._constants import MIC_SAMPLE_RATE
-from voice.stt import (
+import agv.voice.stt as stt
+from agv.voice._constants import MIC_SAMPLE_RATE
+from agv.voice.stt import (
     DEEPGRAM_API_KEY_ENV,
     DEEPGRAM_STT_MODEL,
     DeepgramSttBackend,
@@ -24,7 +24,7 @@ from voice.stt import (
     _transcript_from_deepgram,
     default_backend,
 )
-from voice.tts import DeepgramTtsBackend
+from agv.voice.tts import DeepgramTtsBackend
 
 
 # ── helpers ─────────────────────────────────────────────────────────
@@ -322,7 +322,7 @@ def test_repair_wav_header_rewrites_oversized_data_size():
     """The streaming endpoint ships a placeholder data size like
     2147418112 for a 69 KB file. After repair, both RIFF and data
     sizes must match the bytes actually present."""
-    from voice.tts import _repair_wav_header
+    from agv.voice.tts import _repair_wav_header
     bad = _wav_with_data_size(n_data_bytes=200, declared_size=2147418112)
     fixed = _repair_wav_header(bad)
     assert fixed != bad, 'a wrong data size must be rewritten'
@@ -336,13 +336,13 @@ def test_repair_wav_header_rewrites_oversized_data_size():
 
 
 def test_repair_wav_header_leaves_valid_wav_unchanged():
-    from voice.tts import _repair_wav_header
+    from agv.voice.tts import _repair_wav_header
     good = _wav_with_data_size(n_data_bytes=100, declared_size=200)
     assert _repair_wav_header(good) == good
 
 
 def test_repair_wav_header_passes_through_garbage():
-    from voice.tts import _repair_wav_header
+    from agv.voice.tts import _repair_wav_header
     assert _repair_wav_header(b'not a wav') == b'not a wav'
     assert _repair_wav_header(b'RIFFtoo-short') == b'RIFFtoo-short'
     assert _repair_wav_header(b'RIFF' + b'\x00'*100 + b'WAVE') == b'RIFF' + b'\x00'*100 + b'WAVE'
@@ -350,14 +350,14 @@ def test_repair_wav_header_passes_through_garbage():
 
 def test_repair_wav_header_handles_missing_data_chunk():
     """fmt-only WAV (no data) is not repairable and must be returned as-is."""
-    from voice.tts import _repair_wav_header
+    from agv.voice.tts import _repair_wav_header
     head = b'RIFF' + b'\x00'*100 + b'WAVE' + b'fmt ' + struct.pack('<I', 16)
     head += struct.pack('<HHIIHH', 1, 1, 16000, 32000, 2, 16)
     assert _repair_wav_header(head) == head
 
 
 def test_engine_reports_synth_unavailable_without_key():
-    from voice.tts import TtsEngine
+    from agv.voice.tts import TtsEngine
     engine = TtsEngine(synthesizer=DeepgramTtsBackend(api_key=''))
     assert engine.synth_available is False
 
@@ -366,7 +366,7 @@ def test_engine_speaks_synthesized_when_key_present():
     """Cache miss + key present must actually play something."""
     import tempfile
     from pathlib import Path
-    from voice.tts import PhraseCache, TtsEngine
+    from agv.voice.tts import PhraseCache, TtsEngine
 
     played = []
 
@@ -396,7 +396,7 @@ def test_engine_speaks_synthesized_when_key_present():
 def test_engine_stays_silent_when_synthesis_fails():
     import tempfile
     from pathlib import Path
-    from voice.tts import PhraseCache, TtsEngine
+    from agv.voice.tts import PhraseCache, TtsEngine
 
     class BrokenSynth:
         available = True

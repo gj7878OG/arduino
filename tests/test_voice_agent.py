@@ -9,8 +9,8 @@ import _env  # noqa: F401
 import sys
 from typing import Any, Mapping
 
-from voice._constants import LLM_CONFIDENCE_FLOOR, VALID_INTENT_ACTIONS
-from voice.agent import (
+from agv.voice._constants import LLM_CONFIDENCE_FLOOR, VALID_INTENT_ACTIONS
+from agv.voice.agent import (
     AgentBackend,
     AgentParser,
     GeminiBackend,
@@ -18,7 +18,7 @@ from voice.agent import (
     ParseError,
     load_api_key,
 )
-from voice.intent import Intent
+from agv.voice.intent import Intent
 
 
 # ── Test backends ───────────────────────────────────────────────────
@@ -280,20 +280,20 @@ def test_gemini_backend_strips_markdown_fences():
     in ```json ... ```. The stripper must handle that."""
     # We don't actually call Gemini — instead test the strip helper
     # by importing it from the same module.
-    from voice.agent import _strip_to_json
+    from agv.voice.agent import _strip_to_json
     stripped = _strip_to_json('```json\n{"action":"stop","args":{},"confidence":0.9}\n```')
     assert stripped == {'action': 'stop', 'args': {}, 'confidence': 0.9}
 
 
 def test_gemini_backend_strip_handles_prose_around_json():
-    from voice.agent import _strip_to_json
+    from agv.voice.agent import _strip_to_json
     stripped = _strip_to_json('Sure, here you go:\n'
                               '{"action":"stop","args":{},"confidence":0.9}')
     assert stripped == {'action': 'stop', 'args': {}, 'confidence': 0.9}
 
 
 def test_gemini_backend_strip_rejects_non_dict():
-    from voice.agent import _strip_to_json, ParseError
+    from agv.voice.agent import _strip_to_json, ParseError
     try:
         _strip_to_json('just a string')
     except ParseError:
@@ -396,7 +396,7 @@ def test_truncated_response_raises_parse_error():
     """MAX_TOKENS used to surface as confusing 'non-JSON' errors about
     half the time, because Gemini spent its whole output budget on
     reasoning tokens and got cut off mid-string."""
-    from voice.agent import _finish_reason
+    from agv.voice.agent import _finish_reason
 
     class Candidate:
         finish_reason = 'FinishReason.MAX_TOKENS'
@@ -407,7 +407,7 @@ def test_truncated_response_raises_parse_error():
 
     assert 'MAX_TOKENS' in _finish_reason(Resp())
     try:
-        from voice.agent import _strip_to_json
+        from agv.voice.agent import _strip_to_json
         _strip_to_json(Resp().text)
     except ParseError:
         return
@@ -415,7 +415,7 @@ def test_truncated_response_raises_parse_error():
 
 
 def test_finish_reason_tolerates_missing_candidates():
-    from voice.agent import _finish_reason
+    from agv.voice.agent import _finish_reason
 
     class Resp:
         text = '{}'
@@ -428,7 +428,7 @@ def test_parser_configures_thinking_off():
     budget reasoning and the JSON never arrives."""
     import ast
     from pathlib import Path
-    import voice.agent as agent_mod
+    import agv.voice.agent as agent_mod
 
     source = Path(agent_mod.__file__).read_text()
     assert 'thinking_config' in source, 'thinking_config must be set'
