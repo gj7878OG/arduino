@@ -18,6 +18,6 @@ recordings/
 # Re-fetched by `face_recognize.py`/`detect_objects.py` `ensure_*` helpers
 # on first use; keeps the repo under ~1MB instead of tracking 45MB+ of
 # ONNX/PyTorch binaries.
-face_recognition/models/
-face_recognition/faces_db.pkl
+agv/face_recognition/models/
+agv/face_recognition/faces_db.pkl
 yolov8n.pt

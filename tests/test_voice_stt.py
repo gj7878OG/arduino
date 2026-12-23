@@ -11,10 +11,10 @@ import io
 import struct
 import wave
 
-import voice.stt as stt
-from voice._constants import MIC_SAMPLE_RATE
-from voice.mic import LevelMeter, MicDevice
-from voice.stt import (
+import agv.voice.stt as stt
+from agv.voice._constants import MIC_SAMPLE_RATE
+from agv.voice.mic import LevelMeter, MicDevice
+from agv.voice.stt import (
     STT_CONFIDENCE_FLOOR,
     GoogleSttBackend,
     OfflineSttBackend,

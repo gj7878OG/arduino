@@ -8,10 +8,10 @@ import sys
 import tempfile
 import time
 
-import recorder_v1
-import recording_tool
+from agv.recording import recorder_v1
+from agv.recording import tool as recording_tool
 from fixtures import make_v0_session, make_v1_session, synthetic_frame
-from recorder_v1 import SessionWriter, build_meta
+from agv.recording.recorder_v1 import SessionWriter, build_meta
 
 FRAME = synthetic_frame(0, 320, 180)
 TOOL = os.path.join(_env.REPO, 'recording_tool.py')

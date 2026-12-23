@@ -14,8 +14,8 @@ _state = {}
 def _setup():
     if _state:
         return _state['c']
-    import web
-    import recording_io
+    from agv.web import app as web
+    from agv.recording import recording_io
     assert os.path.realpath(str(web.REC_DIR)) == os.path.realpath(_env.REC_DIR), web.REC_DIR
     make_v0_session(_env.REC_DIR, V0, 10)
     make_v1_session(_env.REC_DIR, V1, 12)

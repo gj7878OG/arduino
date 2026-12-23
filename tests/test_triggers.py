@@ -1,8 +1,8 @@
 import _env
 from types import SimpleNamespace as NS
 
-import triggers
-from triggers import TriggerEngine, legacy_problem
+from agv.recording import triggers
+from agv.recording.triggers import TriggerEngine, legacy_problem
 
 
 def old_formula(line, d, obst):

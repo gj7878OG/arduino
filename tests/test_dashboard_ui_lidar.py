@@ -103,7 +103,7 @@ def _status(**over):
 
 
 def test_lidar_tab():
-    import control_state
+    from agv.control import control_state
     from playwright.sync_api import sync_playwright
 
     env = dict(os.environ, AGV_DASHBOARD_PORT=str(PORT),

@@ -13,15 +13,15 @@ import struct
 import wave
 from pathlib import Path
 
-import voice.mic as mic
-from voice._constants import (
+import agv.voice.mic as mic
+from agv.voice._constants import (
     C270_USB_ID,
     MIC_CHANNELS,
     MIC_MAX_SECONDS,
     MIC_SAMPLE_RATE,
     MIC_SPEECH_RMS,
 )
-from voice.mic import (
+from agv.voice.mic import (
     LevelMeter,
     MicCapture,
     MicDevice,

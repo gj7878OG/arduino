@@ -5,8 +5,8 @@ import os
 import tempfile
 from unittest import mock
 
-import recording_io as rio
-import rec_store as rs
+from agv.recording import recording_io as rio
+from agv.recording import rec_store as rs
 
 
 def _tmp():

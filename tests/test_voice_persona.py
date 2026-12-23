@@ -7,7 +7,7 @@ phrase cache.
 
 import _env  # noqa: F401
 
-from voice.persona import render_event, utterance_for_event
+from agv.voice.persona import render_event, utterance_for_event
 
 
 # ── Canonical 10 (mirrors voice/PERSONA.md and voice/PHRASES.md) ────

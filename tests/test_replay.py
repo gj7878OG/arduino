@@ -5,7 +5,7 @@ import io
 import os
 import sys
 
-import replay_recording
+from agv.recording import replay as replay_recording
 from fixtures import make_v0_session, make_v1_session
 
 

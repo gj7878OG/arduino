@@ -12,7 +12,7 @@ _state = {}
 def _setup():
     if _state:
         return _state['c']
-    import web
+    from agv.web import app as web
     make_v1_session(_env.REC_DIR, S1, 12)
     make_v1_session(_env.REC_DIR, S2, 7)
     _state['c'] = web.flask_app.test_client()
@@ -30,7 +30,7 @@ def test_sessions_latest_returns_newest():
 
 def test_sessions_latest_404_when_empty():
     import os, shutil, tempfile
-    import web
+    from agv.web import app as web
     tmp = tempfile.mkdtemp(prefix='sesslatest-', dir=_env.TMP)
     web.REC_DIR = tmp
     c = web.flask_app.test_client()

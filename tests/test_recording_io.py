@@ -3,7 +3,7 @@ import _env  # noqa: F401  (must be first)
 import json
 import os
 
-import recording_io as rio
+from agv.recording import recording_io as rio
 from fixtures import make_v0_session, make_v1_session
 
 N1 = 12

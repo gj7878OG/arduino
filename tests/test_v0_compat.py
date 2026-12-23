@@ -15,7 +15,7 @@ def _fake_row(k):
 
 
 def test_recorder_writes_v0_session():
-    import recorder
+    from agv.recording import recorder
     rec = recorder.Recorder(root=_env.REC_DIR)
     name = rec.start(5.0, False)
     assert name, 'recorder did not start'
@@ -37,7 +37,7 @@ def test_recorder_writes_v0_session():
 
 
 def test_replay_main_on_fixture():
-    import replay_recording
+    from agv.recording import replay as replay_recording
     d = make_v0_session(_env.REC_DIR, '20261018_120000', 10)
     old = sys.argv
     sys.argv = ['replay_recording.py', d]
@@ -49,7 +49,7 @@ def test_replay_main_on_fixture():
 
 def test_web_routes():
     make_v0_session(_env.REC_DIR, '20261018_120001', 6)
-    import web
+    from agv.web import app as web
     c = web.flask_app.test_client()
     r = c.get('/api/recordings')
     assert r.status_code == 200

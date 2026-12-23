@@ -16,7 +16,7 @@ import struct
 import threading
 import time
 
-import lidar
+from agv import lidar
 
 
 # ─── helpers ─────────────────────────────────────────────────────────

@@ -3,9 +3,9 @@ import _env  # noqa: F401  (must be first)
 import json
 import os
 
-import config
-import control_state
-import web
+from agv import config
+from agv.control import control_state
+from agv.web import app as web
 
 assert control_state.CONTROL_PATH.startswith(_env.TMP), control_state.CONTROL_PATH
 

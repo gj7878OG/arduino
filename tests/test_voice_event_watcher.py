@@ -13,8 +13,8 @@ import tempfile
 import time
 from pathlib import Path
 
-from voice.event_watcher import EventWatcher
-from voice.tts import SilentTts
+from agv.voice.event_watcher import EventWatcher
+from agv.voice.tts import SilentTts
 
 
 def _write_json(path, obj):

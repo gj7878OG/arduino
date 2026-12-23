@@ -6,7 +6,7 @@ import tempfile
 import threading
 import time
 
-import frame_log
+from agv.recording import frame_log
 
 
 def _tmp():

@@ -10,8 +10,8 @@ _state = {}
 def _setup():
     if _state:
         return _state['c']
-    import web
-    import config
+    from agv.web import app as web
+    from agv import config
     # Point LIVE_FRAMES_DIR at our test temp so we can write a fake "today" file.
     config.LIVE_FRAMES_DIR = _env.DASH_DIR
     # Re-resolve the module-level reference in web (it imported the value, not the symbol).

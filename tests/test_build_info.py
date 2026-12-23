@@ -4,7 +4,7 @@ import re
 import subprocess
 from unittest import mock
 
-import build_info
+from agv import build_info
 
 KEYS = ('git_commit', 'git_dirty', 'git_branch', 'src_sha256', 'src_fingerprint',
         'host', 'robot_id', 'python', 'opencv')
